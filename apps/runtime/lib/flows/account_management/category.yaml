@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Test Beginner
+
+# A category groups flows on the site (/flows) and in the launcher.
+title: "Account Management"
+# One line shown under the category's heading on /flows.
+blurb: "Sign-in and profile screens."
+# Optional: lower numbers come first; categories without one are sorted by title.
+# order: 1
