@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Your Name
+
+# Everything the site shows about this flow. The folder name is its URL:
+# a folder named logging_in is /flows/<category>/logging-in.
+title: "Adding to Cart"
+# One sentence about what the flow does. Shown on its gallery card and page.
+description: "Pick a size, add the item and review the cart."
+# Drafts run locally (launcher, `bun run dev`) but are left out of the
+# deployed site. Set it to false when the flow is finished.
+draft: false
+# reference:
+#   url: https://…        # where the design comes from (Mobbin, Dribbble, Behance, …)
+#   source: Dribbble
+#   app: Spotify
+# Optional: lower numbers come first in the category; otherwise sorted by title.
+# order: 1
+# Optional: shown under "Notes" on the flow's page (Markdown).
+# notes: |
+#   What you learned building it, or how it differs from the reference.

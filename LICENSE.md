@@ -17,7 +17,7 @@ For the exact terms of those portions, see the corresponding upstream licenses.
 > MIT License
 >
 > Copyright (c) 2026 Mantavyam Studios (Enterprise UI Playground template)
-> Copyright (c) 2026 Test Beginner
+> Copyright (c) 2026 Your Name
 >
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal

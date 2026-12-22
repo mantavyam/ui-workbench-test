@@ -18,7 +18,7 @@ site:
   url: ""
 
 owner:
-  name: "Test Beginner"
+  name: "Your Name"
   github: "mantavyam"           # avatar = site icon; profile links
   website: ""          # optional
   x_url: ""            # optional
@@ -30,7 +30,7 @@ repo:
   url: "https://github.com/mantavyam/ui-workbench-test"
 
 license:
-  holder: "Test Beginner"
+  holder: "Your Name"
   year: 2026
 
 app:

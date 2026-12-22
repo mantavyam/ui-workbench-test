@@ -6,9 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:enterprise_ui_playground/catalogue/catalogue.dart';
 import 'package:enterprise_ui_playground/catalogue/flow_reset_scope.dart';
 
-/// Lists every flow by category. Drafts are included and marked.
+/// Lists every flow by category (drafts included and marked), or runs one
+/// [flow] on its own when given.
 class LauncherApp extends StatelessWidget {
-  const LauncherApp({super.key});
+  const LauncherApp({super.key, this.flow});
+
+  /// Run only this flow, without the list (`bun run flow:run`).
+  final FlowEntry? flow;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +25,7 @@ class LauncherApp extends StatelessWidget {
       // through the bridge, as in the site embed.
       // ignore: deprecated_member_use
       builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
-      home: const LauncherScreen(),
+      home: flow == null ? const LauncherScreen() : SingleFlow(flow: flow!),
     );
   }
 }
@@ -66,6 +70,37 @@ class LauncherScreen extends StatelessWidget {
                 ],
               ],
             ),
+    );
+  }
+}
+
+/// One flow as the whole app. [FlowResetScope.reset] goes back to its first
+/// screen and rebuilds it.
+class SingleFlow extends StatefulWidget {
+  const SingleFlow({super.key, required this.flow});
+
+  final FlowEntry flow;
+
+  @override
+  State<SingleFlow> createState() => _SingleFlowState();
+}
+
+class _SingleFlowState extends State<SingleFlow> {
+  var _run = 0;
+
+  void _reset() {
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() => _run++);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FlowResetScope(
+      reset: _reset,
+      child: KeyedSubtree(
+        key: ValueKey(_run),
+        child: Builder(builder: widget.flow.builder),
+      ),
     );
   }
 }

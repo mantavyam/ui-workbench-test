@@ -1,0 +1,8 @@
+{
+  "screens": 2,
+  "tap": {
+    "label": "Continue",
+    "x": 0.5,
+    "y": 0.951
+  }
+}
